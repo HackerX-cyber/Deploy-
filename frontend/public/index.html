@@ -4,6 +4,7 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#0A0A0A" />
+        <meta name="color-scheme" content="dark" />
         <meta name="description" content="ServiceCo - Premium local services, handled safely. Trusted by hundreds of homeowners and businesses." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,11 +15,13 @@
         <style>
             /* ===== Reset & Base ===== */
             *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-            html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+            :root { color-scheme: dark; }
+            html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: #0A0A0A; color-scheme: dark; }
             body {
                 font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
                 background: #0A0A0A;
                 color: #FFFFFF;
+                color-scheme: dark;
                 line-height: 1.6;
                 font-weight: 400;
                 overflow-x: hidden;
@@ -294,6 +297,21 @@
                 box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.18);
             }
             select option { background: #111111; color: #FFFFFF; }
+            /* Lock dark theme across UA quirks: scrollbar, autofill, placeholders */
+            ::placeholder { color: #555555; opacity: 1; }
+            ::-webkit-scrollbar { width: 10px; height: 10px; }
+            ::-webkit-scrollbar-track { background: #0A0A0A; }
+            ::-webkit-scrollbar-thumb { background: #1E1E1E; border-radius: 8px; }
+            ::-webkit-scrollbar-thumb:hover { background: #2a2a2a; }
+            input:-webkit-autofill,
+            input:-webkit-autofill:hover,
+            input:-webkit-autofill:focus,
+            textarea:-webkit-autofill {
+                -webkit-text-fill-color: #FFFFFF;
+                -webkit-box-shadow: 0 0 0 1000px #0A0A0A inset;
+                caret-color: #FFFFFF;
+                transition: background-color 9999s ease-in-out 0s;
+            }
             .price-display {
                 margin: 28px 0 14px;
                 padding: 20px;
